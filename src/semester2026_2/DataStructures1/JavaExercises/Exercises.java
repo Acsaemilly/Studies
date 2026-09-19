@@ -1,9 +1,6 @@
 package semester2026_2.DataStructures1.JavaExercises;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 public class Exercises<E> {
     public List<E> invert(List<E> lista){
@@ -35,5 +32,17 @@ public class Exercises<E> {
         return auxiliar;
     }
 
+    public HashMap<E, Integer> alfabeto(E[] vetor){
+        HashMap<E, Integer> mapa = new HashMap<>();
+        for (int i = 0; i < vetor.length ; i++){
+           if (mapa.containsKey(vetor[i])){
+               mapa.put(vetor[i], mapa.get(vetor[i]) + 1);
+           } else {
+               mapa.put(vetor[i], 1);
+            }
+        }
+        return mapa;
+
+    }
 
 }
