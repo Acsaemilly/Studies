@@ -1,4 +1,39 @@
 package semester2026_2.DataStructures1.JavaExercises;
 
-public class Exercises {
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+public class Exercises<E> {
+    public List<E> invert(List<E> lista){
+        List<E> invertido = new ArrayList<>();
+        for (int i = lista.size() ; i >=0 ; i--){
+            invertido.add(lista.get(i));
+        }
+        return invertido;
+    }
+
+    public void exibir(E[] vetor){
+        for (int i = 0; i < vetor.length; i++){
+            System.out.println(vetor[i]);
+        }
+    }
+
+    public HashSet<E> semRepeticao(E[] vetor){
+        HashSet<E> semRep = new HashSet<>();
+        for (int i = 0 ; i < vetor.length ; i++){
+            semRep.add(vetor[i]);
+        }
+        return semRep;
+    }
+
+    public ArrayList<E> primeiroUltimo(ArrayList<E> vetor){
+        ArrayList<E> auxiliar = new ArrayList<>();
+        auxiliar.add(vetor.getFirst());
+        auxiliar.add(vetor.getLast());
+        return auxiliar;
+    }
+
+
 }
