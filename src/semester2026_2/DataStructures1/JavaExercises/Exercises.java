@@ -45,4 +45,17 @@ public class Exercises<E> {
 
     }
 
+
+    public void contarChar(String frase){
+        HashMap<Character, Integer> caract = new HashMap<>();
+        frase = frase.trim();
+        for(int i = 0; i < frase.length() ; i++){
+            if (caract.containsKey(frase.charAt(i))){
+                caract.put(frase.charAt(i), caract.get(frase.charAt(i))+1);
+            } else {
+                caract.put(frase.charAt(i), 1);
+            }
+        }
+        System.out.println(caract);
+    }
 }
