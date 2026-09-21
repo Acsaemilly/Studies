@@ -76,4 +76,6 @@ public class Exercises<E> {
 
         return num1 + somaRecur(num1 - 1, num2);
     }
+
+    
 }
