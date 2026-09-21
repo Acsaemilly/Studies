@@ -77,5 +77,34 @@ public class Exercises<E> {
         return num1 + somaRecur(num1 - 1, num2);
     }
 
-    
+    public int fibonnaci(int posicao){
+        if (posicao ==0){
+            return 0;
+        }
+        if (posicao==1){
+            return 1;
+        }
+        return fibonnaci(posicao -1) + fibonnaci(posicao -2);
+    }
+
+    public int fatorial(int num){
+        if(num == 1 ){
+            return 1;
+        }
+        return num * fatorial(num-1);
+    }
+
+    public int somaUmN(int num){
+        if(num==1){
+            return 1;
+        }
+        return num+(somaUmN(num-1));
+    }
+
+    public int power(int base, int expoente){
+        if(expoente == 1){
+            return base;
+        }
+        return base * (power(base, expoente-1));
+    }
 }
