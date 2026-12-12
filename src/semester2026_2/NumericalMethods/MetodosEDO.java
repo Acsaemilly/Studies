@@ -4,7 +4,6 @@ import java.util.function.DoubleBinaryOperator;
 
 public class MetodosEDO {
 
-    // Interface funcional para sistemas de EDOs: y' = F(t, y)
     @FunctionalInterface
     public interface SistemaEDO {
         double[] avaliar(double t, double[] y);
@@ -142,28 +141,5 @@ public class MetodosEDO {
             b = b - h * (gradB / n);
         }
         return new double[]{w, b};
-    }
-
-    public static void main(String[] args) {
-        // Exemplo dos slides: y' = y - t^2 + 1, y(0) = 0.5, t em [0, 2], n = 10 (h = 0.2)
-        DoubleBinaryOperator f = (t, y) -> y - t * t + 1.0;
-        double exato = Math.pow(2.0 + 1.0, 2) - 0.5 * Math.exp(2.0); // ≈ 5.3054720
-
-        System.out.printf("Exato em t=2:       %.7f%n", exato);
-        System.out.printf("Euler:              %.7f%n", euler(f, 0, 2, 0.5, 10)[10]);
-        System.out.printf("RK2 (Heun):         %.7f%n", rk2Heun(f, 0, 2, 0.5, 10)[10]);
-        System.out.printf("RK2 (Ponto Médio):  %.7f%n", rk2PontoMedio(f, 0, 2, 0.5, 10)[10]);
-        System.out.printf("RK2 (Ralston):      %.7f%n", rk2Ralston(f, 0, 2, 0.5, 10)[10]);
-        System.out.printf("RK4:                %.7f%n", rk4(f, 0, 2, 0.5, 10)[10]);
-
-        // Exemplo SIR (beta = 0.5, gamma = 0.1, h = 1h, t em [0, 60])
-        double beta = 0.5, gamma = 0.1;
-        SistemaEDO sir = (t, y) -> new double[]{
-            -beta * y[0] * y[1],
-             beta * y[0] * y[1] - gamma * y[1],
-             gamma * y[1]
-        };
-        double[][] resSIR = eulerSistema(sir, 0, 60, new double[]{0.99, 0.01, 0.0}, 60);
-        System.out.printf("SIR Euler t=1h -> S=%.5f, I=%.5f, R=%.5f%n", resSIR[1][0], resSIR[1][1], resSIR[1][2]);
     }
 }

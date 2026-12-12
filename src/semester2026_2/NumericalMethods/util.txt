@@ -1,0 +1,500 @@
+QUESTÃO 1 (dedução)
+
+Considere o modelo y_hat = a + b*x + c*x^2 e a soma dos quadrados dos resíduos
+S(a, b, c) = soma_{i=1..n} (y_i - a - b*x_i - c*x_i^2)^2.
+(a) Calcule dS/da, dS/db e dS/dc e, igualando-as a zero, obtenha as três
+
+    equações normais.
+
+(b) Explique por que o modelo é não linear em x, mas as equações normais formam
+
+    um sistema linear.
+
+(c) Mostre que, no ajuste ótimo, soma(e_i) = 0, soma(x_i*e_i) = 0 e
+
+    soma(x_i^2*e_i) = 0.
+
+(d) Escreva a matriz Hessiana H de S e justifique por que o ponto crítico é um
+
+    mínimo global sempre que houver pelo menos três valores distintos de x_i.
+Resposta:
+
+(a) dS/da = -2 * soma(y_i - a - b*x_i - c*x_i^2)
+
+    dS/db = -2 * soma(x_i * (y_i - a - b*x_i - c*x_i^2))
+
+    dS/dc = -2 * soma(x_i^2 * (y_i - a - b*x_i - c*x_i^2))
+
+    Igualando a zero e dividindo por -2 obtém-se o sistema do formulário.
+
+(b) S depende de a, b, c de forma quadrática, pois o modelo é linear nos
+
+    parâmetros; logo, as derivadas são lineares em a, b, c.
+
+(c) Basta reescrever cada equação normal: soma(y_i - y_hat_i) = soma(e_i) = 0,
+
+    e analogamente multiplicando por x_i e x_i^2.
+
+(d) H = 2*M, em que M é a matriz das equações normais (constante). Para v != 0,
+
+    v^T * M * v = soma((v_0 + v_1*x_i + v_2*x_i^2)^2) >= 0, e só é zero se o
+
+    polinômio q(x) = v_0 + v_1*x + v_2*x^2 se anular em todos os x_i; como q tem
+
+    no máximo 2 raízes, com pelo menos 3 valores distintos tem-se v^T * M * v > 0.
+
+    Então H é positiva definida, S é estritamente convexa e o ponto crítico é
+
+    mínimo global.
+
+--------------------------------------------------------------------------------
+
+QUESTÃO 2 (ajuste com dados simétricos)
+
+Ajuste uma parábola y_hat = a + b*x + c*x^2 aos dados abaixo pelo método dos
+mínimos quadrados.
+
+x_i | -2  | -1  |  0  |  1  |  2
+y_i | 7,9 | 3,1 | 1,0 | 1,9 | 6,2
+
+(a) Monte a tabela com as colunas x_i^2, x_i^3, x_i^4, x_i*y_i, x_i^2*y_i e
+    suas somas.
+(b) Escreva as equações normais. Observe quais somas se anulam e explique por quê.
+(c) Resolva o sistema e escreva a parábola ajustada.
+(d) Calcule os resíduos, verifique que soma(e_i) aprox. 0 e calcule S_min e R^2.
+
+Resposta:
+
+Somas: soma(x) = 0, soma(x^2) = 10, soma(x^3) = 0, soma(x^4) = 34,
+soma(y) = 20,1, soma(x*y) = -4,6, soma(x^2*y) = 61,4. Os pontos são simétricos
+em torno de x = 0, logo as potências ímpares somam zero.
+Sistema: 5a + 10c = 20,1; 10b = -4,6; 10a + 34c = 61,4.
+Daí b = -0,46; de a = 4,02 - 2c: 40,2 + 14c = 61,4 => c = 1,514286 e a = 0,991429.
+Parábola: y_hat = 0,991429 - 0,46*x + 1,514286*x^2.
+Resíduos: -0,0686; 0,1343; 0,0086; -0,1457; 0,0714 (soma = 0).
+S_min aprox. 0,049143, R^2 aprox. 0,99857.
+
+--------------------------------------------------------------------------------
+
+QUESTÃO 3 (aplicação - distância de frenagem)
+
+Em um teste de frenagem, mediu-se a distância d (m) percorrida até a parada em
+função da velocidade v (km/h):
+
+v (km/h) |  20 |   40 |   60 |   80 |  100
+d (m)    | 5,8 | 15,2 | 30,5 | 51,1 | 77,6
+
+São dadas as somas: soma(v) = 300, soma(v^2) = 22.000, soma(v^3) = 1.800.000,
+soma(v^4) = 156.640.000, soma(d) = 180,2, soma(v*d) = 14.402,
+soma(v^2*d) = 1.239.480.
+
+(a) Monte as equações normais e resolva-as (Gauss ou Cramer) para obter
+    d(v) = a + b*v + c*v^2.
+(b) Estime a distância de frenagem a 90 km/h.
+(c) Por que um modelo quadrático é fisicamente mais adequado do que uma reta
+    neste problema?
+
+Resposta:
+(a) a aprox. 1,940000, b aprox. 0,051071, c aprox. 0,007054; R^2 aprox. 0,999994.
+(b) d(90) aprox. 1,94 + 0,051071*90 + 0,007054*8100 aprox. 63,67 m.
+(c) A energia cinética é proporcional a v^2; com desaceleração aproximadamente
+    constante, a distância de frenagem cresce com v^2. Por isso os resíduos de
+    uma reta apresentariam padrão sistemático (positivos nas pontas e negativos
+    no meio).
+
+--------------------------------------------------------------------------------
+
+QUESTÃO 4 (ajuste exato)
+
+Ajuste uma parábola aos pontos (1; 2), (2; 3), (3; 6) e (4; 11).
+
+(a) Obtenha a, b e c.
+(b) Calcule S_min e R^2 e interprete o resultado.
+(c) O que aconteceria com o sistema se só houvesse dois valores distintos de x?
+    Justifique pelo determinante D = det(M).
+
+Resposta:
+
+(a) Somas: n = 4, soma(x) = 10, soma(x^2) = 30, soma(x^3) = 100, soma(x^4) = 354,
+    soma(y) = 22, soma(x*y) = 70, soma(x^2*y) = 244.
+    Solução: a = 3, b = -2, c = 1, ou seja, y_hat = 3 - 2*x + x^2.
+(b) S_min = 0, R^2 = 1: os dados estão exatamente sobre uma parábola, então
+    todos os resíduos são nulos.
+(c) Com menos de 3 valores distintos de x_i tem-se D = 0: infinitas parábolas
+    passam por dois pontos, e o ajuste deixa de ser único.
+
+--------------------------------------------------------------------------------
+
+QUESTÃO 5 (verdadeiro ou falso)
+Julgue e justifique.
+
+
+(a) A parábola de mínimos quadrados sempre passa pelo ponto (x_media, y_media).
+(b) Fazendo c = 0 e descartando a 3ª equação normal, recupera-se a regressão
+    linear.
+(c) O coeficiente R^2 do ajuste quadrático nunca é menor que o do ajuste linear
+    para os mesmos dados.
+(d) A matriz Hessiana de S depende dos valores de a, b e c.
+Resposta:
+(a) F. De soma(e_i) = 0 vem y_media = a + b*x_media + c*media(x^2), e em geral
+    media(x^2) != (x_media)^2.
+(b) V. O bloco 2x2 superior esquerdo é a matriz da reta.
+(c) V. A reta é um caso particular (c = 0), logo S_min quadrático <= S_min linear.
+(d) F. H = 2*M é constante.
+
+===============================================================================
+
+PARTE II - INTEGRAÇÃO NUMÉRICA
+
+================================================================================
+
+QUESTÃO 6 (Trapézio e ponto médio)
+Considere:
+I = integral de 0 a 1 de 1/(1 + x^2) dx = pi/4 aprox. 0,785398163.
+(a) Aproxime I pela regra do Trapézio simples.
+(b) Aproxime I pela regra do Trapézio repetida com n = 4.
+(c) Aproxime I pela Soma de Riemann pelo ponto médio com n = 4.
+(d) Calcule os erros absolutos. Qual das aproximações (b) ou (c) é melhor? O
+    sinais dos erros são coerentes com a teoria?
+(e) Use max_[0,1] |f''(x)| = 2 para obter um limitante do erro em (b).
+
+Resposta:
+f_0 = 1, f_1 = 0,941176, f_2 = 0,8, f_3 = 0,64, f_4 = 0,5 (com h = 0,25).
+(a) I_T = (1/2)*(1 + 0,5) = 0,75; erro aprox. 3,54e-2.
+(b) I_TR = 0,125 * [1 + 2*(0,941176 + 0,8 + 0,64) + 0,5] = 0,782794;
+    erro aprox. 2,60e-3.
+(c) R_4 = 0,25 * [f(0,125) + f(0,375) + f(0,625) + f(0,875)] = 0,786700;
+    erro aprox. 1,30e-3.
+(d) O ponto médio é melhor (erro cerca de metade do Trapézio e com sinal oposto),
+    como prevê a teoria: E_TR = -((b-a)*h^2/12)*f'' contra E_M = +((b-a)*h^2/24)*f''.
+(e) |E_TR| <= (1 * 0,25^2 / 12) * 2 aprox. 1,04e-2 (o erro real respeita o
+    limitante).
+
+--------------------------------------------------------------------------------
+
+QUESTÃO 7 (Simpson 1/3)
+Para a mesma integral da questão anterior:
+(a) Aplique a regra de Simpson 1/3 simples (h = 0,5).
+(b) Aplique a regra de Simpson 1/3 repetida com n = 4.
+(c) Use o resultado de (b) para obter uma aproximação de pi. Quantas casas
+    decimais estão corretas?
+(d) Compare o erro de (b) com o do Trapézio repetido (n = 4). Ambos usam 5
+    avaliações de f: o que explica a diferença?
+
+Resposta:
+(a) I_S = (0,5/3)*(1 + 4*0,8 + 0,5) = 0,783333; erro aprox. 2,06e-3.
+(b) I_SR = (0,25/3)*[1 + 4*(0,941176 + 0,64) + 2*(0,8) + 0,5] = 0,785392;
+    erro aprox. 6,01e-6.
+(c) pi aprox. 4 * 0,785392 = 3,141569: 4 casas decimais corretas.
+(d) O erro de Simpson é cerca de 430 vezes menor. Simpson integra parábolas
+    (é exata até cúbicas), e seu erro é O(h^4) contra O(h^2) no Trapézio.
+    Só os pesos mudam, então o custo é o mesmo.
+
+--------------------------------------------------------------------------------
+
+QUESTÃO 8 (Simpson 3/8)
+Seja J = integral de 1 a 2 de ln(x) dx = 2*ln(2) - 1 aprox. 0,386294361.
+(a) Aplique Simpson 3/8 simples (n = 3).
+(b) Aplique Simpson 3/8 repetida e Simpson 1/3 repetida, ambas com n = 6.
+    Escreva a sequência de pesos de cada regra.
+(c) Compare os erros. Qual das duas regras de ordem O(h^4) foi mais precisa?
+    Relacione com as constantes 1/180 e 1/80.
+
+Resposta:
+Valores (h = 1/6): 0; 0,154151; 0,287682; 0,405465; 0,510826; 0,606136; 0,693147.
+(a) h = 1/3: I_3/8 = (3*(1/3)/8)*[0 + 3*(0,287682) + 3*(0,510826) + 0,693147]
+    = 0,386084; erro aprox. 2,11e-4.
+(b) Pesos 3/8: 1, 3, 3, 2, 3, 3, 1 => I_3/8R = 0,386279 (erro aprox. 1,56e-5).
+    Pesos 1/3: 1, 4, 2, 4, 2, 4, 1 => I_SR = 0,386287 (erro aprox. 7,20e-6).
+(c) Simpson 1/3 foi cerca de 2 vezes mais precisa: a constante do erro é 1/180
+    contra 1/80 (aprox. 2,25 vezes menor).
+
+--------------------------------------------------------------------------------
+
+QUESTÃO 9 (dados tabelados - distância percorrida)
+
+A velocidade v(t) (m/s) de um veículo foi registrada a cada 10 s:
+
+t (s)   | 0 | 10 | 20 | 30 | 40 | 50 | 60
+v (m/s) | 0 | 12 | 20 | 25 | 27 | 26 | 22
+
+A distância percorrida é D = integral de 0 a 60 de v(t) dt.
+(a) Estime D pelas regras do Trapézio repetida, Simpson 1/3 repetida e Simpson
+    3/8 repetida.
+(b) Por que, nesse caso, não é possível simplesmente "aumentar n" para melhorar
+    a precisão?
+Resposta:
+(a) Trapézio: 5 * [0 + 2*(12 + 20 + 25 + 27 + 26) + 22] = 1210 m.
+    Simpson 1/3: (10/3) * [0 + 4*(12 + 25 + 26) + 2*(20 + 27) + 22] aprox. 1226,67 m.
+    Simpson 3/8: (30/8) * [0 + 3*(12 + 20 + 27 + 26) + 2*(25) + 22] = 1226,25 m.
+(b) A função só é conhecida nos pontos medidos: h é fixado pela taxa de
+    amostragem do sensor. Só é possível escolher a regra.
+
+--------------------------------------------------------------------------------
+
+QUESTÃO 10 (número ímpar de subintervalos)
+
+Os valores abaixo foram obtidos de f(x) = e^x com h = 0,5:
+
+x_i |   0    |  0,5   |  1,0   |  1,5   |  2,0   |   2,5
+f_i | 1,0000 | 1,6487 | 2,7183 | 4,4817 | 7,3891 | 12,1825
+
+(a) Por que não é possível aplicar Simpson 1/3 repetida diretamente com esses
+    dados? E Simpson 3/8 repetida?
+(b) Combine Simpson 3/8 nos 3 primeiros subintervalos com Simpson 1/3 nos 2
+    últimos para estimar integral de 0 a 2,5 de e^x dx.
+(c) Compare com o valor exato e^(2,5) - 1.
+
+Resposta:
+(a) n = 5 é ímpar (Simpson 1/3 exige n par) e não é múltiplo de 3 (Simpson 3/8
+    exige n = 3k).
+(b) [0; 1,5]: (3*0,5/8)*[1 + 3*(1,6487) + 3*(2,7183) + 4,4817] = 3,484256.
+    [1,5; 2,5]: (0,5/3)*[4,4817 + 4*(7,3891) + 12,1825] = 7,703433.
+    Total aprox. 11,187690.
+(c) Exato: 11,182494; erro aprox. 5,2e-3 (relativo aprox. 0,05%). A ordem O(h^4)
+    se mantém.
+
+--------------------------------------------------------------------------------
+
+QUESTÃO 11 (escolha de n pelo erro)
+Deseja-se calcular integral de 0 a 1 de e^x dx com erro de truncamento menor
+que 10^-4.
+(a) Usando o limitante do Trapézio repetido, determine o menor n que garante
+    essa precisão.
+(b) RepiTa para Simpson 1/3 repetida (lembre que n deve ser par).
+(c) Comente a diferença de custo computacional.
+
+Resposta:
+max_[0,1] |f''| = max_[0,1] |f^(4)| = e.
+(a) (h^2 / 12) * e < 10^-4 => h < 0,02101 => n > 47,59 => n = 48.
+(b) (h^4 / 180) * e < 10^-4 => h < 0,2853 => n > 3,51 => n = 4 (par).
+(c) O Trapézio precisa de 49 avaliações de f e Simpson de apenas 5: cerca de
+    10 vezes menos esforço para a mesma garantia.
+
+--------------------------------------------------------------------------------
+
+QUESTÃO 12 (algoritmo em Portugol)
+O algoritmO a seguir deveria implementar a regra de Simpson 1/3 repetida, mas
+contém dois erros.
+
+ 1 algoritmo "SimpsonUmTercoRepetida"
+ 2 var a, b, h, x, soma: real
+ 3     n, i: inteiro
+ 4 inicio
+ 5     leia(a, b, n)
+ 6     h <- (b - a) / n
+ 7     soma <- f(a) + f(b)
+ 8     para i de 1 ate n faca
+ 9         x <- a + i * h
+10         se (i % 2 = 1) entao
+11             soma <- soma + 2 * f(x)
+12         Senao
+13             soma <- soma + 4 * f(x)
+14         fimse
+15     fimpara
+16     escreval("Integral aproximada: ", (h / 3) * soma)
+17 fimalgoritmo
+
+(a) Identifique e corrija os erros.
+(b) Que verificação sobre n deveria ser acrescentada?
+
+
+
+Resposta:
+
+(a) Erro 1 (linha 8): o laço deve ir até n - 1, porque f(b) já foi somado com
+    peso 1.
+    Erro 2 (linhas 10-14): os pesos estão trocados; índice ímpar recebe peso 4 e
+    índice par interno recebe peso 2.
+(b) Antes do cálculo: se (n % 2 <> 0) entao escreval("Erro: n deve ser par!").
+
+================================================================================
+
+PARTE III - SOLUÇÃO NUMÉRICA DE EDOS: EULER E RUNGE-KUTTA
+
+================================================================================
+
+
+Nas questões 13-15, considere o PVI:
+
+y' = y - t, y(0) = 2, cuja solução exata é y(t) = t + 1 + e^t.
+
+--------------------------------------------------------------------------------
+
+QUESTÃO 13 (Euler)
+(a) Verifique, por substituição, que y(t) = t + 1 + e^t é solução do PVI.
+(b) Aplique o método de Euler com h = 0,2 para estimar y(0,4).
+(c) Repita com h = 0,1.
+(d) Calcule os erros em t = 0,4 nos dois casos e a razão entre eles. O resultado
+    confirma que Euler tem ordem 1?
+(e) Interprete geometricamente um passo do método de Euler.
+
+Resposta:
+(a) y' = 1 + e^t e y - t = 1 + e^t. Também y(0) = 0 + 1 + 1 = 2.
+(b) y_1 = 2 + 0,2*(2 - 0) = 2,4; y_2 = 2,4 + 0,2*(2,4 - 0,2) = 2,84.
+(c) y_1 = 2,2; y_2 = 2,41; y_3 = 2,631; y_4 = 2,8641.
+(d) Exato: y(0,4) = 2,891825. Erros: 5,18e-2 (h = 0,2) e 2,77e-2 (h = 0,1).
+    Razão aprox. 1,87 aprox. 2^1, o que confirma ordem 1.
+(e) A partir de (t_k, y_k) segue-se a reta tangente de inclinação f(t_k, y_k)
+    por um passo h; a solução é aproximada por uma poligonal de segmentos
+    tangentes.
+
+--------------------------------------------------------------------------------
+
+QUESTÃO 14 (Runge-Kutta de 2ª ordem)
+Para o mesmo PVI, com h = 0,2:
+(a) Estime y(0,2) e y(0,4) pelo método de Heun, mostrando k_1 e k_2 em cada passo.
+(b) Estime y(0,2) e y(0,4) pelo método do Ponto Médio
+(c) Compare os erros em t = 0,4 com o de Euler (questão anterior). Por que os
+    dois métodos RK2 coincidiram aqui?
+(d) Explique a interpretação "preditor-corretor" do método de Heun e sua relação
+    com a regra do Trapézio.
+
+Resposta:
+
+(a) Passo 1: k_1 = 2, k_2 = f(0,2; 2,4) = 2,2, y_1 = 2 + 0,1*(4,2) = 2,42.
+    Passo 2: k_1 = 2,22, k_2 = f(0,4; 2,864) = 2,464,
+    y_2 = 2,42 + 0,1*(4,684) = 2,8884.
+(b) Passo 1: k_1 = 2, k_2 = f(0,1; 2,2) = 2,1, y_1 = 2,42.
+    Passo 2: k_1 = 2,22, k_2 = f(0,3; 2,642) = 2,342, y_2 = 2,8884.
+(c) Erro RK2 em t = 0,4: 3,42e-3, cerca de 15 vezes menor que Euler (5,18e-2).
+    Como f(t, y) = y - t é linear em t e em y, todos os métodos RK2 reproduzem
+    o mesmo polinômio de Taylor de grau 2 e coincidem.
+(d) O preditor (Euler) é y_til_(k+1) = y_k + h*k_1; avalia-se a inclinação k_2
+    no ponto previsto, e o corretor usa a média (k_1 + k_2)/2. Isso equivale a
+    aplicar a regra do Trapézio a y(t_(k+1)) = y(t_k) + integral de t_k a t_(k+1) de f dt.
+
+--------------------------------------------------------------------------------
+
+QUESTÃO 15 (Runge-Kutta de 4ª ordem)
+
+(a) Aplique o RK4 com h = 0,2 para estimar y(0,2), mostrando k_1, k_2, k_3, k_4.
+(b) Calcule o erro em t = 0,2 e compare com Euler e Heun no mesmo ponto.
+(c) Quantas avaliações de f por passo cada método exige? Justifique por que o
+    RK4 ainda é vantajoso.
+
+
+
+Resposta:
+
+(a) k_1 = f(0; 2) = 2; k_2 = f(0,1; 2,2) = 2,1; k_3 = f(0,1; 2,21) = 2,11;
+    k_4 = f(0,2; 2,422) = 2,222.
+    y_1 = 2 + (0,2/6)*(2 + 4,2 + 4,22 + 2,222) = 2,421400.
+(b) Exato: y(0,2) = 2,421403. Erros: RK4 2,76e-6; Heun 1,40e-3; Euler 2,14e-2.
+(c) Euler: 1; RK2: 2; RK4: 4. Com o mesmo número de avaliações (por exemplo,
+    Euler com h/4), o RK4 continua muito mais preciso, porque o erro global é
+    O(h^4) contra O(h).
+
+--------------------------------------------------------------------------------
+
+QUESTÃO 16 (RK4 com f não linear em t)
+Considere y' = t*y, y(0) = 1, cuja solução exata é y(t) = e^(t^2 / 2).
+(a) Faça dois passos do método de Heun com h = 0,5 e estime y(1).
+(b) Faça dois passos do RK4 com h = 0,5 e estime y(1).
+(c) Calcule os erros e comente.
+
+Resposta:
+
+(a) Passo 1: k_1 = 0, k_2 = f(0,5; 1) = 0,5, y_1 = 1,125.
+    Passo 2: k_1 = 0,5625, k_2 = f(1; 1,40625) = 1,40625, y_2 = 1,617188.
+(b) Passo 1: k_1 = 0, k_2 = 0,25, k_3 = 0,265625, k_4 = 0,566406;
+    y_1 = 1,133138.
+    Passo 2: k_1 = 0,566569, k_2 = 0,956085, k_3 = 1,029111, k_4 = 1,647698;
+    y_2 = 1,648528.
+(c) Exato: e^(0,5) = 1,648721. Erro Heun aprox. 3,15e-2; erro RK4 aprox. 1,94e-4.
+    Mesmo com passo grande, o RK4 é cerca de 160 vezes mais preciso.
+
+--------------------------------------------------------------------------------
+
+QUESTÃO 17 (verificação experimental da ordem)
+
+Um método de passo simples desconhecido foi aplicado a um PVI, obtendo-se os
+erros globais em t = 1:
+
+h    | 0,1     | 0,05    | 0,025
+E(h) | 3,2e-3  | 8,1e-4  | 2,0e-4
+
+(a) Estime a ordem p do método usando p aprox. log2(E(h) / E(h/2)).
+(b) Qual dos métodos estudados (Euler, RK2, RK4) tem esse comportamento?
+(c) Que erro você esperaria com h = 0,0125?
+
+Resposta:
+(a) Razões 3,95 e 4,05, portanto p aprox. log2(4) = 2.
+(b) Um método RK2 (Heun, Ponto Médio ou Ralston).
+(c) E aprox. 2,0e-4 / 4 = 5,0e-5.
+
+--------------------------------------------------------------------------------
+
+QUESTÃO 18 (sistemas e EDO de 2ª ordem)
+O oscilador harmônico x'' + 4*x = 0, com x(0) = 1 e x'(0) = 0, tem solução exata
+x(t) = cos(2*t).
+(a) Reescreva a EDO como um sistema de primeira ordem y' = F(t, y) com y_1 = x
+    e y_2 = x'.
+(b) Aplique dois passos de Euler com h = 0,1 e estime x(0,2) e x'(0,2).
+(c) Aplique um passo de RK4 com h = 0,1 (vetores k_1, ..., k_4) e estime x(0,1).
+(d) Compare com a solução exata. Que cuidado se deve ter ao calcular os k_i em
+    sistemas?
+
+Resposta:
+
+(a) y_1' = y_2, y_2' = -4*y_1, com y(0) = (1, 0)^T.
+(b) y_1 = (1; -0,4), y_2 = (0,96; -0,8).
+    Exato: x(0,2) = cos(0,4) = 0,921061, x'(0,2) = -0,778837.
+(c) k_1 = (0; -4), k_2 = (-0,2; -4), k_3 = (-0,2; -3,96), k_4 = (-0,396; -3,92).
+    y_1 = (0,980067; -0,397333).
+(d) Exato: x(0,1) = cos(0,2) = 0,980067 e x'(0,1) = -0,397339 (RK4 acerta 6
+    casas em x). Todas as componentes de k_1 devem ser calculadas antes de k_2,
+    e assim por diante.
+
+--------------------------------------------------------------------------------
+
+QUESTÃO 19 (estabilidade)
+Considere a equação teste y' = -20*y, y(0) = 1.
+(a) Mostre que o método de Euler fornece y_(k+1) = (1 - 20*h) * y_k.
+(b) Determine o maior passo h para o qual a solução numérica de Euler decai a
+    zero.
+(c) O que ocorre com h = 0,15? Calcule y_1, y_2 e y_3.
+(d) Sabendo que o intervalo de estabilidade real do RK4 é -2,785 < h*lambda < 0,
+    qual o maior h permitido para o RK4?
+(e) Relacione a condição de estabilidade de Euler com a escolha da taxa de
+    aprendizado eta no gradiente descendente.
+Resposta:
+(a) y_(k+1) = y_k + h*(-20*y_k) = (1 - 20*h) * y_k.
+(b) |1 - 20*h| < 1 => 0 < h < 0,1.
+(c) 1 - 20*(0,15) = -2; y_1 = -2, y_2 = 4, y_3 = -8. A solução oscila e diverge,
+    embora a exata decaia.
+(d) 20*h < 2,785 => h < 0,139.
+(e) O gradiente descendente w_(k+1) = w_k - eta * grad(L(w_k)) é o método de
+    Euler aplicado ao fluxo gradiente. Para L quadrática, a estabilidade exige
+    eta < 2 / lambda_max, e eta grande faz o treinamento divergir.
+
+--------------------------------------------------------------------------------
+
+QUESTÃO 20 (questão conceitual - síntese)
+Responda de forma sucinta.
+(a) QuaL a diferença entre erro de truncamento local e global? Dê as ordens de
+    cada um para Euler, RK2 e RK4.
+(b) Por que não se usa, em geral, o método de Taylor de ordem 2 ou superior?
+    Qual foi a ideia de Runge e Kutta?
+(c) Quais as condições de ordem para a família RK2
+    y_(k+1) = y_k + h*(a*k_1 + b*k_2), k_2 = f(t_k + p*h, y_k + q*h*k_1)?
+    Verifique-as para Heun, Ponto Médio e Ralston.
+
+Resposta:
+
+(a) O erro local é cometido em um único passo, supondo y_k exato; o global é o
+    acumulado em n = (b - a)/h passos e perde uma ordem.
+    Euler: local O(h^2), global O(h).
+    RK2: local O(h^3), global O(h^2).
+    RK4: local O(h^5), global O(h^4).
+
+(b) Taylor de ordem 2 exige f' = f_t + f_y*f (derivadas parciais), o que é
+    trabalhoso e às vezes impossível. Runge e Kutta obtêm a mesma ordem usando
+    só avaliações de f em pontos do intervalo, combinadas em uma média ponderada
+    de inclinações.
+
+(c) a + b = 1, b*p = 1/2, b*q = 1/2.
+    - Heun: a = b = 1/2, p = q = 1.
+    - Ponto Médio: a = 0, b = 1, p = q = 1/2.
+    - Ralston: a = 1/4, b = 3/4, p = q = 2/3.
+    Todos satisfazem as três condições.
