@@ -1,5 +1,7 @@
 import math
 
+# Tópicos: entrada/saída, operadores, estruturas de desvio de fluxo condicional
+
 def Calculadora():
     operacao = int(input("Escolha a operação: " \
     "\n1 - Adição" \
@@ -38,7 +40,7 @@ def Tabuada():
 def CalcularCirc(raio):
     if (raio >= 0.0):
         area = math.pi * (raio**2)
-        print("Area do círculo: ", area)
+        print("Area do círculo:", area)
     else:
         print("O valor do raio deve ser positivo")
 
@@ -51,12 +53,12 @@ def imparPar(num):
 def mediaAluno(nota1, nota2, nota3):
     media = (nota1 + nota2 + nota3)/3.0
     if (media >= 7.0):
-        print("Aprovado com nota: ", media)
+        print("Aprovado com nota:", media)
     if (media < 7 and media>=3.5):
-        notaP4 = float(input("Nota do exame final: "))
+        notaP4 = float(input("Nota do exame final:"))
         media = ((media * 4) + (notaP4 * 6 )) / 10
         if (media >= 5):
-            print("Aprovado com nota: ", media)
+            print("Aprovado com nota:", media)
         else:
             print("REPROVADO")
 
@@ -67,6 +69,61 @@ def equacao2Grau(a, b, c):
     deltaValor = delta(a, b, c)
     raiz1 = (-b + math.sqrt(deltaValor)) / (2 * a)
     raiz2 = (-b - math.sqrt(deltaValor)) / (2 * a)
-    print("Raizes: ", raiz1, "e", raiz2)
+    print("Raizes:", raiz1, "e", raiz2)
 
-equacao2Grau(1, -5, 6)
+def numero():
+    num = int(input("Escolha um número de um a cinco: "))
+    if (num == 1):
+        print("Um")
+    if (num == 2):
+        print("Dois")
+    if (num == 3):
+        print("Três")
+    if (num == 4):
+        print("Quatro")
+    if (num == 5):
+        print("Cinco")
+    if (num < 1 or num > 5):
+        print("Invalido")
+
+
+# Tópicos: métodos, estruturas de desvio de fluxo com repetição
+
+def imprimirNum(numInicial, numFinal):
+    print("---- USANDO FOR ----")
+    for i in range(numInicial, numFinal + 1):
+        print(i)
+    print("---- USANDO WHILE ----")
+    while numInicial <= numFinal:
+        print(numInicial)
+        numInicial+=1
+
+def imprimirNumImpar(numInicial, numFinal):
+    print("---- USANDO FOR ----")
+    for i in range(numInicial, numFinal + 1):
+        if(i%2 != 0):
+            print(i)
+    print("---- USANDO WHILE ----")
+    while numInicial <= numFinal:
+        if(numInicial%2 != 0):
+            print(numInicial)
+        numInicial+=1
+
+def verificarSenha():
+    SENHA_CORRETA = "1234sd"
+    senha = input("Digite a senha: ")
+    while senha != SENHA_CORRETA:
+        senha = input("Senha incorreta, tente novamente: ")
+    if (senha == SENHA_CORRETA):
+        print("Senha correta, parabéns!")
+
+def ehPrimo(numero):
+    if numero < 2:
+        return False
+
+    for i in range(2, numero):
+        if numero % i == 0:
+            return False
+        
+    return True
+
